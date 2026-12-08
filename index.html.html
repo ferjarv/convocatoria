@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convocatoria Rama Estudiantil IEEE — Ingeniería Mecatrónica | UVM Coyoacán</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos técnicos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Librería QRCode.js para generar el QR oficial de Google Forms -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ieee: {
+              blue: '#00629B',
+              dark: '#002855',
+              light: '#009CA6',
+              cyan: '#38BDF8'
+            },
+            uvm: {
+              red: '#C8102E',
+              dark: '#8A0B20'
+            },
+            slateDark: '#0B1120',
+            cardDark: '#111827'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slateDark text-slate-100 font-sans antialiased selection:bg-ieee-blue selection:text-white">
+
+  <!-- Barra de Navegación Fija -->
+  <header class="sticky top-0 z-50 bg-slateDark/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-ieee-blue to-ieee-dark flex items-center justify-center border border-sky-400/30 shadow-lg shadow-ieee-blue/20">
+          <i class="fa-solid fa-microchip text-white text-base"></i>
+        </div>
+        <div>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white block leading-none">Rama Estudiantil IEEE</span>
+          <span class="text-[11px] font-mono text-sky-400">MECATRÓNICA • UVM COYOACÁN</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#que-es-ieee" class="hover:text-sky-400 transition">¿Qué es IEEE?</a>
+        <a href="#ruta-tecnica" class="hover:text-sky-400 transition">Ruta Técnica</a>
+        <a href="#simulador" class="hover:text-sky-400 transition">¿Dónde empiezo?</a>
+        <a href="#faq" class="hover:text-sky-400 transition">Dudas Frecuentes</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#postulacion" class="px-4 py-2 rounded-xl bg-ieee-blue hover:bg-sky-600 text-white text-xs sm:text-sm font-semibold transition shadow-md shadow-ieee-blue/30 flex items-center gap-2">
+          <span>Postularme</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cardDark border-b border-slate-800 px-4 py-4 space-y-3">
+      <a href="#que-es-ieee" class="block py-2 text-sm text-slate-200 hover:text-sky-400">¿Qué es IEEE?</a>
+      <a href="#ruta-tecnica" class="block py-2 text-sm text-slate-200 hover:text-sky-400">Ruta Técnica (3 Niveles)</a>
+      <a href="#simulador" class="block py-2 text-sm text-slate-200 hover:text-sky-400">Test: ¿En qué nivel empiezo?</a>
+      <a href="#faq" class="block py-2 text-sm text-slate-200 hover:text-sky-400">Preguntas Frecuentes</a>
+    </div>
+  </header>
+
+  <!-- Sección Hero -->
+  <section class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-ieee-blue/20 via-slateDark to-slateDark pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-mono text-sky-400 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          CONVOCATORIA FUNDADORA • INGENIERÍA MECATRÓNICA
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+          Deja de solo armar kits. <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-ieee-light">Diseña ingeniería real.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+          Estamos fundando la <strong>Rama Estudiantil IEEE</strong> en UVM Campus Coyoacán. Un laboratorio de alto rendimiento para alumnos de <strong>Ingeniería Mecatrónica</strong> (y enfoque automotriz) donde llevamos la teoría del aula a robots competitivos y sistemas autónomos.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#ruta-tecnica" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-ieee-blue hover:bg-sky-600 text-white font-semibold text-sm shadow-lg shadow-ieee-blue/30 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Explorar los 3 Niveles Técnicos</span>
+          </a>
+          <a href="#simulador" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-compass text-sky-400"></i>
+            <span>Descubre tu lugar en el equipo</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Métricas Clave -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 max-w-5xl mx-auto">
+        <div class="bg-cardDark/80 border border-slate-800 rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white">+400,000</div>
+          <div class="text-xs text-slate-400 mt-1">Miembros IEEE a nivel mundial</div>
+        </div>
+        <div class="bg-cardDark/80 border border-slate-800 rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">4 Pilares</div>
+          <div class="text-xs text-slate-400 mt-1">Mecánica, Electrónica, Control y Código</div>
+        </div>
+        <div class="bg-cardDark/80 border border-slate-800 rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0 a 100</div>
+          <div class="text-xs text-slate-400 mt-1">Abierto desde 1.er hasta últimos semestres</div>
+        </div>
+        <div class="bg-cardDark/80 border border-slate-800 rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-rose-400">IEEE RAS</div>
+          <div class="text-xs text-slate-400 mt-1">Enfoque en Robótica y Automatización</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 1: ¿Qué es IEEE y cómo trabajamos? -->
+  <section id="que-es-ieee" class="py-16 bg-cardDark/50 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">Entendiendo el Ecosistema</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">¿Qué es IEEE y qué haremos en la Rama?</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          No somos un club informal ni clases extra aburridas. Operamos bajo el modelo de <strong>Ingeniería Inversa Pedagógica</strong>: partimos de retos reales para aprender lo necesario en el taller.
+        </p>
+      </div>
+
+      <!-- Pestañas Interactivas -->
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-slateDark rounded-2xl border border-slate-800 mb-6">
+          <button onclick="switchAboutTab('global')" id="tab-btn-global" class="about-tab-btn py-3 px-4 rounded-xl text-sm font-semibold transition bg-ieee-blue text-white shadow">
+            <i class="fa-solid fa-globe mr-2"></i>¿Qué es IEEE?
+          </button>
+          <button onclick="switchAboutTab('filosofia')" id="tab-btn-filosofia" class="about-tab-btn py-3 px-4 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white">
+            <i class="fa-solid fa-wrench mr-2"></i>Filosofía "Crear"
+          </button>
+          <button onclick="switchAboutTab('beneficios')" id="tab-btn-beneficios" class="about-tab-btn py-3 px-4 rounded-xl text-sm font-semibold transition text-slate-400 hover:text-white">
+            <i class="fa-solid fa-award mr-2"></i>¿Qué ganas tú?
+          </button>
+        </div>
+
+        <div id="tab-content-global" class="about-tab-panel bg-slateDark border border-slate-800 rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row gap-6 items-start">
+            <div class="w-12 h-12 rounded-xl bg-ieee-blue/20 border border-ieee-blue/40 flex items-center justify-center shrink-0 text-sky-400 text-xl">
+              <i class="fa-solid fa-earth-americas"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">La red técnica más grande del mundo</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                El <strong>Institute of Electrical and Electronics Engineers (IEEE)</strong> es la organización internacional detrás de estándares como el Wi-Fi, Bluetooth y las publicaciones científicas más importantes en robótica, automatización y control.
+              </p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Representación oficial de UVM Coyoacán</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Respaldo de Sección México / Región 9</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Acceso a IEEE Xplore y correo @ieee.org</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Aval curricular con valor internacional</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-content-filosofia" class="about-tab-panel hidden bg-slateDark border border-slate-800 rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row gap-6 items-start">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0 text-emerald-400 text-xl">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Bootcamps + Células de Proyecto + Mentoría en Cascada</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                Trabajamos en equipos pequeños llamados <strong>Células (Squads)</strong> de 3 a 4 alumnos donde cada integrante asume un rol real (Mecánica/CAD, Electrónica/PCB o Firmware/Control).
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-cardDark border border-slate-800">
+                  <span class="font-bold text-sky-400 block mb-1">1. Bootcamps (4 sem)</span>
+                  Capacitación rápida y práctica al inicio del ciclo para nivelar a nuevos ingresos.
+                </div>
+                <div class="p-3.5 rounded-xl bg-cardDark border border-slate-800">
+                  <span class="font-bold text-emerald-400 block mb-1">2. Mentoría en Cascada</span>
+                  Alumnos de semestres avanzados guían y validan los diseños de los de nuevo ingreso.
+                </div>
+                <div class="p-3.5 rounded-xl bg-cardDark border border-slate-800">
+                  <span class="font-bold text-rose-400 block mb-1">3. Diseño Propio</span>
+                  Dejamos el protoboard para diseñar PCBs propias, piezas en CAD y control real.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-content-beneficios" class="about-tab-panel hidden bg-slateDark border border-slate-800 rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row gap-6 items-start">
+            <div class="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center shrink-0 text-rose-400 text-xl">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Tu portafolio técnico antes de graduarte</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                Al salir a buscar prácticas o empleo, las empresas buscan evidencia de que sabes resolver problemas reales de ingeniería.
+              </p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400"></i> Portafolio comprobable (PCBs, CAD y código)</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400"></i> Participación en torneos nacionales</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400"></i> Base sólida para tesis y proyectos integradores</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400"></i> Posibilidad de liderazgo en Mesa Directiva</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Explorador Interactivo de la Ruta Técnica -->
+  <section id="ruta-tecnica" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">Escalera Progresiva de Talento</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">¿Qué proyectos vas a construir?</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Selecciona cada nivel para conocer las tecnologías que dominarás, los cursos base y el prototipo entregable que desbloquea el siguiente escalón.
+        </p>
+      </div>
+
+      <!-- Selector de Nivel -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mb-8">
+        <button onclick="selectLevel(1)" id="lvl-btn-1" class="lvl-selector text-left p-5 rounded-2xl border-2 border-ieee-blue bg-cardDark shadow-lg transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-ieee-blue/20 text-sky-400">NIVEL 1 • 1.º A 3.º SEM</span>
+            <i class="fa-solid fa-seedling text-sky-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Fundamentos & Onboarding</h3>
+          <p class="text-xs text-slate-400 mt-1">Entregable: Robot Seguidor de Línea PID</p>
+        </button>
+
+        <button onclick="selectLevel(2)" id="lvl-btn-2" class="lvl-selector text-left p-5 rounded-2xl border border-slate-800 bg-cardDark/60 hover:bg-cardDark transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400">NIVEL 2 • 4.º A 6.º SEM</span>
+            <i class="fa-solid fa-microchip text-emerald-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Especialización & Hardware</h3>
+          <p class="text-xs text-slate-400 mt-1">Entregable: Micromouse / Minisumo 500g</p>
+        </button>
+
+        <button onclick="selectLevel(3)" id="lvl-btn-3" class="lvl-selector text-left p-5 rounded-2xl border border-slate-800 bg-cardDark/60 hover:bg-cardDark transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-400">NIVEL 3 • 7.º+ SEM</span>
+            <i class="fa-solid fa-bolt text-rose-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Alto Rendimiento & Élite</h3>
+          <p class="text-xs text-slate-400 mt-1">Entregable: FutBot / Mega Sumo</p>
+        </button>
+      </div>
+
+      <!-- Tarjeta Detallada Dinámica -->
+      <div id="level-detail-card" class="max-w-5xl mx-auto bg-cardDark border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <!-- Se llena dinámicamente con JS -->
+      </div>
+
+      <!-- Visión Año 2+ -->
+      <div class="max-w-5xl mx-auto mt-8 bg-gradient-to-r from-slate-900 via-cardDark to-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 mt-1">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold">Fase de Expansión (Año 2+)</span>
+            <h4 class="text-base font-bold text-white">Rovers de Exploración, Robot Combat e Industria 4.0</h4>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Una vez consolidados los 3 niveles base durante nuestro primer año, abriremos proyectos avanzados de suspensión rocker-bogie, navegación SLAM y manufactura CNC.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Simulador Interactivo "¿En qué nivel empiezo?" -->
+  <section id="simulador" class="py-16 bg-cardDark/50 border-y border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Orientación Rápida</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">¿No sabes por dónde empezar? Descúbrelo aquí</h2>
+        <p class="text-slate-400 text-sm mt-2">Responde 2 preguntas rápidas para ver tu ruta recomendada dentro de la Rama.</p>
+      </div>
+
+      <div class="bg-slateDark border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-400 mb-2">1. ¿En qué bloque de la carrera vas?</label>
+            <select id="quiz-semester" class="w-full bg-cardDark border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="1">1.º a 3.º Semestre (Tronco común / Bases)</option>
+              <option value="2">4.º a 6.º Semestre (Electrónica, Micros, CAD)</option>
+              <option value="3">7.º Semestre en adelante (Control avanzado / Especialidad)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-400 mb-2">2. ¿Qué área te llama más la atención?</label>
+            <select id="quiz-area" class="w-full bg-cardDark border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="mecanica">Diseño Mecánico, CAD, Manufactura y Automotriz</option>
+              <option value="electronica">Electrónica, PCBs a medida y Etapas de Potencia</option>
+              <option value="control">Programación, Control PID, Sensores y Visión</option>
+              <option value="gestion">Liderazgo, Logística de Torneos y Gestión de Proyectos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button onclick="calculateTrack()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition shadow-lg shadow-emerald-600/20">
+            <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Ver mi Ruta Recomendada
+          </button>
+        </div>
+
+        <!-- Resultado Dinámico del Quiz -->
+        <div id="quiz-result" class="hidden mt-6 p-5 rounded-2xl bg-cardDark border border-emerald-500/40">
+          <!-- Contenido generado por JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 4: Preguntas Frecuentes (Acordeón) -->
+  <section id="faq" class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">Resolvemos tus dudas</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Preguntas Frecuentes de Postulantes</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-container">
+        <!-- FAQ 1 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+            <span class="font-semibold text-sm sm:text-base text-white">¿Necesito saber programar o diseñar PCBs desde antes para entrar?</span>
+            <i id="faq-icon-1" class="fa-solid fa-chevron-down text-sky-400 text-xs transition-transform"></i>
+          </button>
+          <div id="faq-body-1" class="hidden px-6 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            <strong>No.</strong> Si estás en los primeros semestres o vienes desde cero, entras directamente al <strong>Nivel 1</strong>. Ahí tomarás los bootcamps introductorios de C++, sensores e impresión 3D guiado por mentores de semestres avanzados. Lo único obligatorio es el compromiso constante.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+            <span class="font-semibold text-sm sm:text-base text-white">¿Tiene algún costo o debo comprar componentes caros desde el día 1?</span>
+            <i id="faq-icon-2" class="fa-solid fa-chevron-down text-sky-400 text-xs transition-transform"></i>
+          </button>
+          <div id="faq-body-2" class="hidden px-6 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            En <strong>Nivel 1</strong> trabajamos con componentes económicos y modulares compartidos en células de 3 a 4 integrantes, además de aprovechar las impresoras 3D y equipo de los laboratorios del campus para reducir gastos al mínimo. Solo al avanzar a Nivel 2 y 3 se invierte en PCBs a medida y motores especializados, gestionando también patrocinios y apoyos institucionales.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+            <span class="font-semibold text-sm sm:text-base text-white">¿Qué diferencia hay entre la Membresía Oficial IEEE y ser postulante de la Rama?</span>
+            <i id="faq-icon-3" class="fa-solid fa-chevron-down text-sky-400 text-xs transition-transform"></i>
+          </button>
+          <div id="faq-body-3" class="hidden px-6 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            Para constituir oficialmente la Rama ante IEEE internacional necesitamos un padrón fundador con membresía estudiantil IEEE activa (que tiene tarifa preferencial de estudiante y te da correo <code>@ieee.org</code>, acceso a IEEE Xplore y opción a cargos directivos o representación oficial). En la sesión informativa te explicaremos paso a paso cómo tramitarla.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(4)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+            <span class="font-semibold text-sm sm:text-base text-white">¿Si estudio Mecatrónica con Enfoque Automotriz también encajo aquí?</span>
+            <i id="faq-icon-4" class="fa-solid fa-chevron-down text-sky-400 text-xs transition-transform"></i>
+          </button>
+          <div id="faq-body-4" class="hidden px-6 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            Totalmente. En proyectos como Seguidores de Línea de alta velocidad, Minisumo, FutBot y los futuros Rovers aplicarás directamente dinámica vehicular, selección de tren motriz, adherencia, distribución de centro de gravedad, telemetría inalámbrica y gestión de baterías LiPo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 5: Postulación Oficial (Google Forms + Código QR) -->
+  <section id="postulacion" class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-ieee-dark via-cardDark to-slate-900 border border-ieee-blue/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+          
+          <!-- Columna Izquierda: Invitación y Enlace Directo -->
+          <div class="lg:col-span-3 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-uvm-red/20 border border-uvm-red/40 text-red-300 text-xs font-mono">
+              <i class="fa-solid fa-rocket"></i>
+              <span>GENERACIÓN FUNDADORA • UVM COYOACÁN</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
+              Llevando la Ingeniería Mecatrónica <span class="text-ieee-cyan">del aula al podio</span>.
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              ¿Listo para formar parte del equipo fundador de la Rama Estudiantil IEEE? Regístrate en nuestro formulario oficial para recibir la fecha de la primera sesión informativa y el arranque del Bootcamp Nivel 1.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfkbYwRiWfPfKG9UrTdo1xRnhsBbQOmdej5J_Tvq2D0Drdatg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-ieee-blue to-sky-600 hover:from-sky-500 hover:to-ieee-blue text-white font-bold text-sm shadow-lg transition inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Ir al Formulario de Postulación</span>
+              </a>
+              <button onclick="copyInviteText()" class="px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition inline-flex items-center justify-center gap-2">
+                <i class="fa-regular fa-copy text-ieee-cyan"></i>
+                <span id="copy-btn-text">Copiar enlace de registro</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Código QR Oficial de Google Forms -->
+          <div class="lg:col-span-2 bg-slateDark/95 border border-slate-800 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-ieee-cyan font-bold mb-3">Escanea para postularte</span>
+            <div class="bg-white p-3.5 rounded-2xl shadow-lg inline-block">
+              <div id="forms-qrcode"></div>
+            </div>
+            <p class="text-xs text-slate-400 mt-3 max-w-[220px]">
+              Apunta con la cámara de tu celular para abrir el formulario oficial en Google Forms.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>Propuesta de Fundación • Rama Estudiantil IEEE — Ingeniería Mecatrónica • UVM Campus Coyoacán</p>
+      <p class="mt-1">Alineado a los estándares de IEEE Robotics and Automation Society (RAS)</p>
+    </div>
+  </footer>
+
+  <!-- Lógica Interactiva en JavaScript -->
+  <script>
+    // 1. Menú Móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // 2. Pestañas de "¿Qué es IEEE?"
+    function switchAboutTab(tabId) {
+      document.querySelectorAll('.about-tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.querySelectorAll('.about-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-ieee-blue', 'text-white', 'shadow');
+        btn.classList.add('text-slate-400');
+      });
+
+      const activePanel = document.getElementById('tab-content-' + tabId);
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      if (activePanel) activePanel.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-ieee-blue', 'text-white', 'shadow');
+      }
+    }
+
+    // 3. Explorador de Ruta Técnica (3 Niveles)
+    const levelsData = {
+      1: {
+        badge: 'NIVEL 1 • FUNDAMENTOS Y ONBOARDING (1.º A 3.º SEMESTRE)',
+        badgeClass: 'bg-ieee-blue/20 text-sky-400 border-ieee-blue/40',
+        title: 'De cero a tu primer robot autónomo',
+        description: 'Diseñado para estudiantes de primeros semestres o quienes inician en robótica. Aquí construyes las bases sólidas de programación, electrónica y manufactura rápida antes de pasar a hardware complejo.',
+        deliverable: 'Robot Seguidor de Línea con Control PID',
+        deliverableDesc: 'Chasis diseñado en CAD e impreso en 3D, arreglo de sensores infrarrojos calibrados y algoritmo PID programado desde cero.',
+        skills: [
+          { icon: 'fa-code', title: 'Programación C++ y POO', desc: 'Lógica estructurada, lectura de periféricos y control de motores PWM.' },
+          { icon: 'fa-eye', title: 'Sensado Básico', desc: 'Calibración de arreglos ópticos, filtrado de ruido y lectura analógica/digital.' },
+          { icon: 'fa-cube', title: 'CAD e Impresión 3D', desc: 'Modelado paramétrico de chasis ligeros y distribución de centro de gravedad.' }
+        ],
+        borderClass: 'border-ieee-blue'
+      },
+      2: {
+        badge: 'NIVEL 2 • ESPECIALIZACIÓN Y AUTONOMÍA (4.º A 6.º SEMESTRE)',
+        badgeClass: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
+        title: 'Diseño electrónico propio y algoritmos avanzados',
+        description: 'Para miembros que dominan las bases y están listos para dejar el protoboard. Aquí diseñas tus propias tarjetas electrónicas (PCBs) y resuelves problemas de potencia y navegación.',
+        deliverable: 'Micromouse (Laberinto) / Minisumo 500g',
+        deliverableDesc: 'Hardware compacto (10x10 cm), placas de doble capa fabricadas a medida, sensores ToF/LiDAR y algoritmos de decisión en milisegundos.',
+        skills: [
+          { icon: 'fa-microchip', title: 'Diseño y Ruteo de PCBs', desc: 'Esquemáticos y placas de 2 capas en KiCad/EasyEDA optimizando espacio y peso.' },
+          { icon: 'fa-bolt', title: 'Etapas de Potencia', desc: 'Cálculo de puentes H, MOSFETs para picos de corriente y gestión de baterías LiPo.' },
+          { icon: 'fa-diagram-project', title: 'Control y Búsqueda', desc: 'Máquinas de estado finito (FSM), encoders y algoritmos Flood-fill para laberintos.' }
+        ],
+        borderClass: 'border-emerald-500'
+      },
+      3: {
+        badge: 'NIVEL 3 • ALTO RENDIMIENTO Y ÉLITE (7.º+ SEMESTRE)',
+        badgeClass: 'bg-rose-500/20 text-rose-400 border-rose-500/40',
+        title: 'Sistemas complejos y representación competitiva',
+        description: 'El nivel máximo de exigencia mecatrónica. Equipos multidisciplinarios que integran visión artificial, telemetría y mecánica de alta resistencia para representar a UVM Coyoacán.',
+        deliverable: 'FutBot / Mega Sumo Competitivo',
+        deliverableDesc: 'Sistemas de alta potencia y respuesta en tiempo real preparados para torneos interuniversitarios nacionales e internacionales.',
+        skills: [
+          { icon: 'fa-camera', title: 'Visión Artificial y SBCs', desc: 'Detección de objetos en tiempo real con OpenCV en Raspberry Pi / Jetson.' },
+          { icon: 'fa-wifi', title: 'Telemetría y Tiempo Real', desc: 'Comunicación inalámbrica de baja latencia y diagnóstico de variables dinámicas.' },
+          { icon: 'fa-car-side', title: 'Dinámica y Tracción', desc: 'Selección de transmisiones, materiales de alto impacto y adherencia extrema.' }
+        ],
+        borderClass: 'border-rose-500'
+      }
+    };
+
+    function selectLevel(lvl) {
+      const data = levelsData[lvl];
+      if (!data) return;
+
+      document.querySelectorAll('.lvl-selector').forEach((btn, idx) => {
+        btn.classList.remove('border-2', 'border-ieee-blue', 'border-emerald-500', 'border-rose-500', 'bg-cardDark', 'shadow-lg');
+        btn.classList.add('border', 'border-slate-800', 'bg-cardDark/60');
+        if (idx + 1 === lvl) {
+          btn.classList.remove('border', 'border-slate-800', 'bg-cardDark/60');
+          btn.classList.add('border-2', data.borderClass, 'bg-cardDark', 'shadow-lg');
+        }
+      });
+
+      const container = document.getElementById('level-detail-card');
+      if (!container) return;
+
+      const skillsHtml = data.skills.map(sk => `
+        <div class="bg-slateDark border border-slate-800 rounded-2xl p-4">
+          <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-sky-400 mb-3">
+            <i class="fa-solid ${sk.icon}"></i>
+          </div>
+          <h4 class="font-bold text-sm text-white mb-1">${sk.title}</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">${sk.desc}</p>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-col lg:flex-row justify-between gap-8">
+          <div class="lg:w-7/12 space-y-4">
+            <span class="inline-block text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${data.badgeClass}">
+              ${data.badge}
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white">${data.title}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">${data.description}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              ${skillsHtml}
+            </div>
+          </div>
+
+          <div class="lg:w-5/12 bg-slateDark border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-mono uppercase text-slate-400 block mb-2">Hito Entregable del Nivel</span>
+              <div class="text-xl font-extrabold text-white mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-flag-checkered text-sky-400"></i>
+                <span>${data.deliverable}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${data.deliverableDesc}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>Modalidad: Células de 3–4 alumnos</span>
+              <span class="text-emerald-400 font-semibold">Con mentoría asignada</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Inicializar Nivel 1 al cargar
+    selectLevel(1);
+
+    // 4. Simulador de Ubicación
+    function calculateTrack() {
+      const sem = document.getElementById('quiz-semester').value;
+      const area = document.getElementById('quiz-area').value;
+      const resultBox = document.getElementById('quiz-result');
+      if (!resultBox) return;
+
+      const levelNames = {
+        '1': 'Nivel 1 (Fundamentos — Seguidor de Línea PID)',
+        '2': 'Nivel 2 (Especialización — Micromouse / Minisumo 500g)',
+        '3': 'Nivel 3 (Alto Rendimiento — FutBot / Mega Sumo + Mentoría)'
+      };
+
+      const roleAdvice = {
+        'mecanica': 'Tu rol ideal en la célula es <strong>Líder de Diseño Mecánico y Manufactura</strong>: optimizarás chasis en CAD, impresión 3D, centro de gravedad, tracción y materiales.',
+        'electronica': 'Tu rol ideal en la célula es <strong>Especialista de Hardware y Potencia</strong>: diseñarás esquemáticos, PCBs a medida, filtrado de señales y etapas de potencia LiPo.',
+        'control': 'Tu rol ideal en la célula es <strong>Arquitecto de Firmware y Control</strong>: programarás microcontroladores en C++, lazos PID, máquinas de estado o visión artificial.',
+        'gestion': 'Tu rol ideal es <strong>Coordinación Operativa y Logística</strong>: apoyarás en gestión de inventarios, planeación de torneos internos y postulación a Comités de la Mesa Directiva.'
+      };
+
+      resultBox.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-check-double"></i>
+          </div>
+          <div>
+            <span class="text-xs font-mono text-emerald-400 uppercase font-bold">Tu Ruta Recomendada</span>
+            <h4 class="text-base sm:text-lg font-bold text-white mt-0.5">${levelNames[sem]}</h4>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${roleAdvice[area]}</p>
+          </div>
+        </div>
+      `;
+      resultBox.classList.remove('hidden');
+    }
+
+    // 5. Acordeón FAQ
+    function toggleFaq(id) {
+      const body = document.getElementById('faq-body-' + id);
+      const icon = document.getElementById('faq-icon-' + id);
+      if (!body || !icon) return;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // 6. Código QR Oficial y Portapapeles (sin alert)
+    const GOOGLE_FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfkbYwRiWfPfKG9UrTdo1xRnhsBbQOmdej5J_Tvq2D0Drdatg/viewform?usp=header';
+
+    function renderFormsQRCode() {
+      const qrContainer = document.getElementById('forms-qrcode');
+      if (qrContainer && typeof QRCode !== 'undefined') {
+        qrContainer.innerHTML = '';
+        new QRCode(qrContainer, {
+          text: GOOGLE_FORMS_URL,
+          width: 176,
+          height: 176,
+          colorDark: '#002855',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+    renderFormsQRCode();
+
+    function copyTextFallback(text, btnElement, originalLabel, successLabel) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      btnElement.textContent = successLabel;
+      setTimeout(() => {
+        btnElement.textContent = originalLabel;
+      }, 2500);
+    }
+
+    function copyInviteText() {
+      const btnSpan = document.getElementById('copy-btn-text');
+      copyTextFallback(GOOGLE_FORMS_URL, btnSpan, 'Copiar enlace de registro', '¡Enlace copiado!');
+    }
+  </script>
+</body>
+</html>
